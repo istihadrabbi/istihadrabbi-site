@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
 import DownloadResume from '../components/DownloadResume.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import r from '../data/resume';
 import { PERSON_ID, WEBSITE_ID, SITE, homeTitle, homeDescription } from '../data/schema';
 import { getCollection } from 'astro:content';
@@ -247,9 +248,8 @@ const tools = ['Google Analytics 4', 'Google Ads', 'Meta Ads Manager', 'Google T
           <li><span>Email</span><a href={`mailto:${r.email}`}>{r.email}</a></li>
           <li><span>Phone</span><a href={`tel:${r.phone.replace(/[^\d+]/g, '')}`}>{r.phone}</a></li>
           <li><span>Location</span>{r.location}</li>
-          <li><span>LinkedIn</span><a href={r.linkedin} target="_blank" rel="noopener me">linkedin.com/in/istihadrabbi</a></li>
-          {r.profiles?.map((p: any) => <li><span>{p.name}</span><a href={p.url} target="_blank" rel="noopener me">{p.label ?? p.name}</a></li>)}
         </ul>
+        <div class="profiles"><SocialLinks /></div>
         <DownloadResume variant="ghost" />
       </div>
       <form class="card" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_site">
@@ -269,6 +269,7 @@ const tools = ['Google Analytics 4', 'Google Ads', 'Meta Ads Manager', 'Google T
   .hero { padding: 72px 0 40px; background: var(--hero-bg); }
   .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
   .status { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; /* green on purpose: availability signal */ padding: .35rem .8rem; border-radius: 999px; margin-bottom: 1.2rem; }
+  .profiles { margin: 4px 0 24px; }
   .hero-id { display: block; font-family: var(--font); font-size: .95rem; font-weight: 600; letter-spacing: .02em; color: var(--ink-2); margin-bottom: .9rem; line-height: 1.4; }
   .status i { width: 8px; height: 8px; border-radius: 50%; background: #059669; box-shadow: 0 0 0 4px rgba(5,150,105,.2); }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.6rem; }

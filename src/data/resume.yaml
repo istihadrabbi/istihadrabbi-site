@@ -14,25 +14,18 @@ linkedin: https://www.linkedin.com/in/istihadrabbi/
 # site's Person schema (sameAs) so search engines connect them to this site.
 profiles:
   - name: Instagram
-    label: "@istihad.rabbi"
     url: https://www.instagram.com/istihad.rabbi/
   - name: Facebook
-    label: facebook.com/istihad.rabbi
     url: https://www.facebook.com/istihad.rabbi
   - name: X
-    label: "@IstihadRabbi"
     url: https://x.com/IstihadRabbi
   - name: TikTok
-    label: "@istihad.rabbi"
     url: https://www.tiktok.com/@istihad.rabbi
   - name: YouTube
-    label: "@istihadrabbi"
     url: https://www.youtube.com/@istihadrabbi
   - name: IIBA
-    label: IIBA member directory
     url: https://directory.iiba.org/profile/1ed234d3-3f47-406b-ac36-b11ca509a344
   - name: ORCID
-    label: 0009-0009-2050-3303
     url: https://orcid.org/0009-0009-2050-3303
 available: true
 
