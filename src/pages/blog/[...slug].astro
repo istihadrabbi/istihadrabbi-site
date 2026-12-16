@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import DownloadResume from '../../components/DownloadResume.astro';
 import Comments from '../../components/Comments.astro';
 import { getCollection, render } from 'astro:content';
+import { PERSON_ID, WEBSITE_ID, SITE } from '../../data/schema';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', (p) => !p.data.draft);
@@ -12,22 +13,38 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const hasImg = post.data.image && fs.existsSync(`public${post.data.image}`);
+const url = `${SITE}/blog/${post.id}/`;
+const article = {
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  mainEntityOfPage: url,
+  url,
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString().slice(0, 10),
+  ...(hasImg && { image: `${SITE}${post.data.image}` }),
+  ...(post.data.tags.length > 0 && { keywords: post.data.tags.join(', ') }),
+  inLanguage: 'en-US',
+  isPartOf: { '@id': `${SITE}/blog/#blog` },
+  author: { '@type': 'Person', '@id': PERSON_ID, name: 'Istihad Rabbi', url: `${SITE}/` },
+  publisher: { '@id': PERSON_ID },
+};
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 ---
-<Base title={`${post.data.title} | Istihad Rabbi`} description={post.data.description} image={hasImg ? post.data.image : undefined} type="article">
+<Base title={`${post.data.title} | Istihad Rabbi`} description={post.data.description} image={hasImg ? post.data.image : undefined} imageAlt={hasImg ? post.data.title : undefined} type="article" schema={[article]}>
   <article class="section">
     <div class="container">
       <header class="head">
         <a href="/blog/" class="small">← All articles</a>
         <h1>{post.data.title}</h1>
-        <p class="muted">{fmt(post.data.date)}{post.data.tags.length > 0 && ` · ${post.data.tags.join(', ')}`}</p>
-        {hasImg && <img class="cover" src={post.data.image} alt="" />}
+        <p class="muted">By <a href="/" rel="author">Istihad Rabbi</a> · <time datetime={post.data.date.toISOString().slice(0, 10)}>{fmt(post.data.date)}</time>{post.data.tags.length > 0 && ` · ${post.data.tags.join(', ')}`}</p>
+        {hasImg && <img class="cover" src={post.data.image} alt={post.data.title} />}
       </header>
       <div class="prose"><Content /></div>
       <aside class="prose author card">
         <div>
-          <strong>Istihad Rabbi</strong>
-          <p class="muted">Digital Marketing Analyst in Los Angeles. Paid media, SEO and analytics.</p>
+          <strong><a href="/" rel="author">Istihad Rabbi</a></strong>
+          <p class="muted">Digital Marketing Analyst in Los Angeles. I run <a href="/#results">Google Ads, Meta Ads, SEO and GA4 analytics</a> that turn ad spend into measurable growth. See my <a href="/#experience">experience</a>.</p>
         </div>
         <DownloadResume variant="ghost" />
       </aside>

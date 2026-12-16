@@ -7,7 +7,8 @@ const year = new Date().getFullYear();
     <p>© {year} {r.name}. {r.title}, {r.location}.</p>
     <p class="links">
       <a href={`mailto:${r.email}`}>Email</a>
-      <a href={r.linkedin} rel="noopener" target="_blank">LinkedIn</a>
+      <a href={r.linkedin} rel="noopener me" target="_blank">LinkedIn</a>
+      {r.profiles?.map((p: any) => <a href={p.url} rel="noopener me" target="_blank">{p.name}</a>)}
       <a href="/blog/">Blog</a>
     </p>
   </div>
@@ -16,6 +17,6 @@ const year = new Date().getFullYear();
   .footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,.1); color: #cbd5e1; padding: 28px 0; font-size: .9rem; }
   .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   .footer p { margin: 0; }
-  .links { display: flex; gap: 18px; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
   .footer a { color: #fff; display: inline-block; padding: 8px 0; }
 </style>
