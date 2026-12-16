@@ -1,0 +1,31 @@
+---
+// Row of round icon links to Istihad's public profiles (LinkedIn + `profiles` in resume.yaml).
+// Each link keeps a text label (aria-label + title) for screen readers and search engines.
+import r from '../data/resume';
+import { iconPaths } from '../data/icons';
+
+interface Props { tone?: 'light' | 'dark'; }
+const { tone = 'dark' } = Astro.props;
+const links = [{ name: 'LinkedIn', url: r.linkedin }, ...(r.profiles ?? [])];
+---
+<ul class={`social ${tone}`}>
+  {links.map((p: any) => (
+    <li>
+      <a href={p.url} target="_blank" rel="noopener me" aria-label={`${r.name} on ${p.name}`} title={p.name}>
+        {iconPaths[p.name]
+          ? <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d={iconPaths[p.name]} /></svg>
+          : <span class="txt" aria-hidden="true">{p.name}</span>}
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .social { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+  .social a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 10px; border-radius: 999px; transition: background .15s, color .15s, border-color .15s; }
+  .social .txt { font-size: .72rem; font-weight: 700; letter-spacing: .03em; }
+  .dark a { color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); }
+  .dark a:hover, .dark a:focus-visible { background: #fff; color: var(--dark); }
+  @media (max-width: 480px) { .social { gap: 6px; } .social a { min-width: 36px; height: 36px; padding: 0 8px; } }
+  .light a { color: var(--ink-2); background: var(--bg-soft); border: 1px solid var(--line); }
+  .light a:hover, .light a:focus-visible { color: var(--brand); border-color: var(--brand-line); }
+</style>

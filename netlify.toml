@@ -22,6 +22,11 @@
   from = "/wp-content/uploads/2026/01/Istihad-Rabbi-Resume.pdf"
   to = "/resume/Istihad-Rabbi-Digital-Marketing-Analyst-Resume.pdf"
   status = 301
+# Conventional sitemap path → the sitemap Astro generates
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
 # Old blog post addresses keep their search ranking
 [[redirects]]
   from = "/the-7-step-ai-project-checklist-from-problem-framing-to-real-roi/*"

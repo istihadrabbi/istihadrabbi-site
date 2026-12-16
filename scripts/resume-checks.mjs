@@ -15,7 +15,7 @@ export const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9+#.$% ]+/g, 
 
 /** Fields the AI is never sent and never allowed to change. */
 export function stripContact(master) {
-  const { email, phone, linkedin, website, location, testimonials, highlights, tagline, available, ...rest } = master;
+  const { email, phone, linkedin, profiles, website, location, testimonials, highlights, tagline, available, ...rest } = master;
   return rest;
 }
 

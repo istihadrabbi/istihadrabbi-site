@@ -10,6 +10,23 @@ email: istihadrabbi@outlook.com
 phone: "(213) 645-0349"
 website: https://istihadrabbi.com
 linkedin: https://www.linkedin.com/in/istihadrabbi/
+# Other public profiles. Shown in the footer and contact section and used in the
+# site's Person schema (sameAs) so search engines connect them to this site.
+profiles:
+  - name: Instagram
+    url: https://www.instagram.com/istihad.rabbi/
+  - name: Facebook
+    url: https://www.facebook.com/istihad.rabbi
+  - name: X
+    url: https://x.com/IstihadRabbi
+  - name: TikTok
+    url: https://www.tiktok.com/@istihad.rabbi
+  - name: YouTube
+    url: https://www.youtube.com/@istihadrabbi
+  - name: IIBA
+    url: https://directory.iiba.org/profile/1ed234d3-3f47-406b-ac36-b11ca509a344
+  - name: ORCID
+    url: https://orcid.org/0009-0009-2050-3303
 available: true
 
 summary: >-
