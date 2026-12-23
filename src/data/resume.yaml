@@ -30,15 +30,15 @@ profiles:
 available: true
 
 summary: >-
-  Results-driven Digital Marketing and Data Analyst with 4+ years of experience
-  managing $15K+ monthly Google Ads and Meta Ads budgets, growing website traffic 60%
-  and improving ROAS 30%. Skilled in SEO/AEO/GEO, GA4, Google Tag Manager and marketing
-  analytics, backed by dual MBAs in Business Analytics and Finance.
+  Digital Marketing Analyst with 2+ years managing $15K+ monthly Google Ads and Meta Ads
+  budgets, growing website traffic 60% and improving ROAS 30%, now also a part-time
+  Business Analyst. Skilled in SEO/AEO/GEO, GA4, Google Tag Manager, SQL and Power BI,
+  backed by dual MBAs in Business Analytics and Finance.
 
 # Headline numbers shown at the top of the website.
 highlights:
-  - value: "4+"
-    label: Years experience
+  - value: "2+"
+    label: Years in digital marketing
   - value: "$15K+"
     label: Monthly ad budget managed
   - value: "60%"
@@ -50,7 +50,9 @@ skills:
   - group: Digital Marketing
     items: [Google Ads, Meta Ads Manager, GA4, Google Tag Manager, SEMrush, Hootsuite, Sprout Social]
   - group: SEO/AEO/GEO
-    items: [Keyword Research, On-Page SEO, Technical SEO, Answer Engine Optimization, Generative Engine Optimization, Competitor Analysis, Content Strategy]
+    items: [Keyword Research, On-Page SEO, Technical SEO, Answer Engine Optimization, Generative Engine Optimization, Competitor Analysis]
+  - group: Business Analysis
+    items: [Requirements Gathering, BRDs & User Stories, Process Mapping, Traceability, UAT Support]
   - group: Analytics & Data
     items: [Excel (Advanced), Power BI, Tableau, Google Looker Studio, SQL (Basics), Data Modeling]
   - group: Core Competencies
@@ -59,9 +61,19 @@ skills:
     in_files: false   # website only, left out of the PDF and Word resume
     items: [Financial Analysis, Budget Management, Forecasting, ROI Analysis, SAP, GAAP Compliance]
   - group: Tools & Platforms
+    in_files: false   # website only, left out of the PDF and Word resume
     items: [CRM Systems, Marketing Automation, Trello, Jira, Adobe Photoshop, Canva]
 
 experience:
+  - role: Business Analyst (Part-time)
+    company: NextGen Infotech LLC
+    location: United States (Hybrid)
+    start: Apr 2026
+    end: Present
+    bullets:
+      - Turn stakeholder discussions into BRDs, user stories and acceptance criteria for project teams.
+      - Analyze business data in Excel, SQL and Power BI to surface trends that support project decisions.
+      - Map processes, maintain requirement traceability and support UAT to catch delivery gaps early.
   - role: Assistant Digital Marketing Specialist
     company: International American University
     location: Los Angeles, CA
@@ -70,16 +82,16 @@ experience:
     bullets:
       - Increased follower base 42% and engagement rates 35% through multi-platform social campaigns.
       - Produced 120+ posts, blogs and visuals per month, expanding global content reach 28%.
-      - Delivered 15+ quarterly performance reports that drove a 30% improvement in organic growth.
+      - Researched 50+ competitor campaigns and emerging trends, refining strategy for 25% higher engagement.
   - role: Assistant Digital Media
     company: International American University
     location: Los Angeles, CA
     start: Sep 2023
-    end: Jun 2025
+    end: May 2025
     bullets:
       - Managed a $15K+ monthly Google Ads and Meta Ads budget, cutting CPC 25% and improving ROAS 30%.
       - Grew website traffic 60% and social media audience 70% through SEO and content strategy.
-      - Achieved 40% ROI growth and 35% campaign optimization gains leading a 3-person team.
+      - Grew campaign ROI 40% by analyzing performance in GA4 and SEMrush with a 3-person creative team.
   - role: Accounts Executive
     company: AJM Constructions & Supplier
     location: Bangladesh
@@ -90,8 +102,9 @@ experience:
       - Optimized cash flow 25% through accounts payable and receivable analysis.
       - Reduced data entry errors 20% through automation initiatives.
   - role: QC Document Controller
+    in_files: false   # website only, left out of the PDF and Word resume (keeps it to one page)
     company: IHI Corporation
-    location: Japan
+    location: Bangladesh
     start: May 2021
     end: Mar 2022
     bullets:
@@ -103,7 +116,7 @@ experience:
     company: MAS Intimates Bangladesh Private Limited
     location: Bangladesh
     start: Sep 2019
-    end: Mar 2021
+    end: Feb 2021
     bullets:
       - Improved transaction traceability 40% across finance processes by supporting SAP integration.
       - Reduced manual entry errors 35% by streamlining workflows with Excel functions and pivot tables.
