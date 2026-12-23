@@ -104,7 +104,7 @@ experience:
   - role: QC Document Controller
     in_files: false   # website only, left out of the PDF and Word resume (keeps it to one page)
     company: IHI Corporation
-    location: Japan
+    location: Bangladesh
     start: May 2021
     end: Mar 2022
     bullets:
